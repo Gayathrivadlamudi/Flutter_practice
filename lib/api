@@ -1,0 +1,58 @@
+Application programming interface :(API)
+API acts as bridge between frontend and Backend 
+when we want data we request API and this fetch data from server and sends response
+the response will be in the format of json
+which stores the data in key value pairs
+get means we will get the info
+post means we will add or upload new data
+put means we will update the data or edit the data
+delete means we will delete the data
+in flutter we do this by http package
+we need to include dependencies for http:
+As a Flutter dev, you don’t create the API (that’s backend team’s job).
+But you consume (use) the API:
+
+Call API → GET or POST.
+
+Parse the JSON response.
+
+Show it nicely in UI.
+
+Encryption means we provide security fro the data
+Types of Encryption:
+1)Symmetric
+2)Asymmetric
+3)Hashing
+ mainly used one is 
+ AES(Advanced Encryption Standard)
+ here it uses one key for both encryption and decrption
+ AES will handle chuncks which are of 16 bytes and if the data is not 16 and less i will add padding to fill the gap
+ 1) need to create a secrete key
+ i.e
+                    final key=key.fromUtf8('32charssecretpasswordforaes!!');
+ here the Utf8 it converts the string format into binary format so that AES can use it
+ these is our key
+                  final iv=IV.fromLength(16);
+ IV it is intilization work 
+ i.e it is a random starter value added to the encryption process
+ we use this because suppose there is a message and every time we encrypt with same key will get same cipherText
+ so we use this IV which gives uniqueness
+
+
+
+ final key = Key.fromUtf8('32charssecretpasswordforaes!!'); // 32 bytes
+final iv = IV.fromLength(16); // 16 random bytes for CBC
+
+You created an AES encrypter using CBC mode.
+here we are telling flutter to use AES algo and use key,and use the CBC(means each block of data depends on previous one   )
+final encrypter = Encrypter(AES(key, mode: AESMode.cbc));
+
+You locked the word "HELLO" with the key + IV. i.e now we finally wncrypted the data
+final encrypted = encrypter.encrypt('HELLO', iv: iv);
+
+print(encrypted.base64); // looks different each time because IV is random
+
+AES itself a machine but we need a mode to use it repetedly
+CBC(cipher Block Chaining):it needs an IV it encrypts but it doesnt check if data is changed or not like hackers may change or lfip the bit
+so we add HMAC which make sures no one changes the code
+ instead we can use GCM mode where it encrptys as well as it protects the msg from tampering

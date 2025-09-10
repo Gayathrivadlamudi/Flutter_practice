@@ -1,0 +1,18 @@
+Dart has similar functional programming like .where(),.map(),.any(),.firstWhere()
+.where()->it filters a list based on the condition and returns an iterable()
+//example
+List<String> items=[
+    "kiwi","papaya","orange","grapes","muskmelon"
+]
+List<String> filtered=items.where((item)=>item.startsWith(query)).toList()
+
+//.map()
+it transforms the list items into something by performing some operation
+
+//any()
+it returns true if the conditions satisfies
+bool hasApple=items.any((item)=>item=="Apple");
+
+//firstWhere()
+it returns first element that satisfies the condition
+String res=items.firstWhere((item)=>item.startsWith("A"));

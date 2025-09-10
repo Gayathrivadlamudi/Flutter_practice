@@ -1,0 +1,79 @@
+Http
+it is suported for all os
+we fetch data by http which is provided by http package already given by dart and flutter
+
+
+      honent opinion:naku ikada nachala
+      so i need to try other companies fastly where i can work with pride by own knowledge its ok i know it will be difficult but try for product based companies
+      and work here untill you got ajob
+
+    so to use it first we need to add the dependency
+    and need to import it
+    import 'package:http/http.dart' as http
+    //for Every app we need to give permission to access the internet we give this in XML file which is present in andriod->src->main_andriodmanifest.xml
+    Making a Network request
+    Future<http.Response> fetchAlbum(){
+        return http.get(Uri.parse('https://jsonplaceholder.typicode.com/albums/1'));
+    }
+    //http.Response Response is class present inside http package because this get request sends a REsponse object
+    //Uri.parse means it converts the string format into Uri object
+    
+    Dart can have named Constructors also that is className.name
+    //Need to convert the json into dart object so that we can retrive the data easily
+    1)Getting the Json string by using get
+    2)Decoding it into Map
+    i.e
+    import 'dart:convert';
+    String jsonString=" {
+                                "userId":1,
+                                "id":1,
+                                "title":"Hello World"
+                            }";
+    Map<String,dynamic> jsonMap=jsonDecode(jsonString);
+    3)need to convert this map into dart object
+    //for this we use factory constructor
+    Means Normal Constructor means we cannot add additional rules like default values for varaibles or validations
+    factory constructor means we can add additional rules like default varaibles or validations
+so need to call it
+factory Albumn.fromJson(Map<String,dynamic>json){
+    return Albumn(
+        userId:json['userId'],
+        id=json['id'],
+        title:json['title'],
+    );
+} 
+
+4)converting dart object into json string
+Map<Stirng,dynamic> tojson(){
+        return{
+            'userid':userId
+            'id':id,
+            title:title,
+        }
+}
+                           
+//in build method we use FutureBuilder
+this is a flutter widget that builds the userinterface based on the result of future
+ok i.e
+Future:A task that will finish later or it takes time to finish(like network request, or reading a file)
+FutureBuilder:this is widget and it  will listens to that future and updates the ui automatically when it finishes
+Syntax:
+        FutureBuilder<Type>(
+            future:someFututre//the future we want to wait for
+            builder:(context,snapshot){
+                //snapshot contains the current state of the Future
+                snapshot.connectionState==ConnectionState.waiting  /future is still loadin
+                snapshot.hasData //future loaded sucessfullu that is requeste complete
+                snapshot.hasError //future finished but failed
+            }
+        )
+        type:the type of data the Future returns
+        somefuture :the future object we created 
+        builder:a function that tells flutter what to show depending on the future's state  
+        context is the refrence of the widget location where we want to show the state in UI   
+//http post request
+await http.post(); we use this so that the code will not execute afterward code until it finishes the execution
+url is the servers address
+headers:give extra inforamtion about the request
+"content-type":"application/json;charset=UTF-8
+body:jsonEncode({})//here we send the data to the server
